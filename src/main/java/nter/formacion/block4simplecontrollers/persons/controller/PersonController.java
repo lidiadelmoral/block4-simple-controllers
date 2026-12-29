@@ -1,11 +1,10 @@
 package nter.formacion.block4simplecontrollers.persons.controller;
 
+import nter.formacion.block4simplecontrollers.persons.domain.PersonEntity;
 import org.apache.coyote.Response;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/users")
@@ -16,5 +15,10 @@ public class PersonController {
         return String.format("Hello %s", name );
     }
 
+    @PostMapping
+    public ResponseEntity<PersonEntity> create(@RequestBody PersonEntity person){
+        PersonEntity personCreated = new PersonEntity(person.getName(), person.getCity(), person.getAge()+1);
+        return ResponseEntity.status(HttpStatus.CREATED).body(personCreated);
+    }
 
 }
