@@ -18,7 +18,7 @@ public class PersonService {
         return person;
     }
 
-    public PersonEntity getEntity(){
+    public PersonEntity getPerson(){
         return personTemp;
     }
 
