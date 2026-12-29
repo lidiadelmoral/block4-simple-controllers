@@ -11,5 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/users")
 public class PersonController {
 
+    @GetMapping("/{name}")
+    public String saludo(@PathVariable String name){
+        return String.format("Hello %s", name );
+    }
+
 
 }
