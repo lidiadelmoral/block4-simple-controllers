@@ -21,4 +21,9 @@ public class PersonController {
         return ResponseEntity.status(HttpStatus.CREATED).body(personCreated);
     }
 
+    @GetMapping("/{id}")
+    public String getId(@PathVariable String id){
+
+        return id;
+    }
 }
